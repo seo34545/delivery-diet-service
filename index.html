@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="배달 다이어트(Delivery Diet) - 맛있는 한 끼, 가벼워지는 지구. 친환경 배달 습관 진단, 초록 주문서, 분리배출 도우미, 나만의 식물 정원">
+  <title>배달 다이어트 | 맛있는 한 끼, 가벼워지는 지구.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ccircle cx='32' cy='34' r='24' fill='%23CBE7CE' stroke='%2324593C' stroke-width='3'/%3E%3Cpath d='M32 36V18' stroke='%2324593C' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M32 23C24 23 19 17 20 11C27 11 32 16 32 23Z' fill='%236BCB77' stroke='%2324593C' stroke-width='2.5'/%3E%3Cpath d='M32 20C40 20 45 14 44 8C37 8 32 13 32 20Z' fill='%23499F68' stroke='%2324593C' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문 바로가기</a>
+
+  <!-- 상단 내비게이션 헤더 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-nav="home" aria-label="배달 다이어트 홈으로 이동">
+        <svg class="brand-logo" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="#EAF6EC"/>
+          <path d="M28 66C28 84 42 96 60 96C78 96 92 84 92 66H28Z" fill="#F28C4B" stroke="#24593C" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M23 66H97" stroke="#24593C" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M40 77C43 81 48 82 52 79" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 66V38" stroke="#24593C" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M60 50C46 50 38 40 40 29C51 29 60 38 60 50Z" fill="#7ED389" stroke="#24593C" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M60 44C74 44 82 34 80 23C69 23 60 32 60 44Z" fill="#499F68" stroke="#24593C" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="91" cy="34" r="5" fill="#FFD166"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">배달 다이어트</span>
+          <span class="brand-tagline">맛있는 한 끼, 가벼워지는 지구.</span>
+        </div>
+      </button>
+
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <button type="button" class="nav-btn active" data-nav="home">홈</button>
+        <button type="button" class="nav-btn" data-nav="diagnosis">배달 습관 진단</button>
+        <button type="button" class="nav-btn" data-nav="order">초록 주문서</button>
+        <button type="button" class="nav-btn" data-nav="recycle">분리배출 도우미</button>
+        <button type="button" class="nav-btn" data-nav="garden">나의 정원</button>
+        <button type="button" class="nav-btn" data-nav="records">실천 기록</button>
+      </nav>
+
+      <button type="button" class="header-garden-pill" data-nav="garden" aria-label="현재 키우는 식물 상태 확인 및 나의 정원으로 이동">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span id="headerPlantLabel">씨앗 · Lv.1</span>
+        <span class="pill-xp" id="headerXpLabel">0 XP</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-container">
+
+    <!-- ==================== 1. 첫 화면 (홈) ==================== -->
+    <section id="page-home" class="page-section active" aria-labelledby="home-title">
+      <div class="hero-grid">
+        <div class="hero-copy card-surface">
+          <div>
+            <div class="hero-badges">
+              <span class="eco-pill eco-pill-green">SDGs 12 · 책임 있는 소비와 생산</span>
+              <span class="eco-pill eco-pill-orange">친환경 배달 코치 &amp; 식물 성장 게임</span>
+            </div>
+            <h1 id="home-title" class="hero-title">
+              배달 다이어트
+              <span class="hero-slogan">맛있는 한 끼, 가벼워지는 지구.</span>
+            </h1>
+            <p class="hero-desc">
+              일회용품과 음식물 쓰레기를 줄이는 작은 선택이 모여 나만의 초록 정원을 피워내요.
+              배달 습관을 진단하고, 초록 주문서로 간편하게 요청하고, 친환경 미션으로
+              나만의 반려 식물을 성장시켜 보세요!
+            </p>
+          </div>
+
+          <div>
+            <div class="hero-stats-row">
+              <div class="mini-stat">
+                <span class="mini-stat-label">누적 미션 완료</span>
+                <strong class="mini-stat-value" id="homeTotalMissions">0회</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">성장시킨 식물</span>
+                <strong class="mini-stat-value" id="homeGrownPlants">0그루</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">오늘의 미션</span>
+                <strong class="mini-stat-value" id="homeTodayMissions">0 / 6</strong>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-nav="diagnosis">
+                배달 습관 진단 시작하기
+              </button>
+              <button type="button" class="btn btn-secondary" data-nav="garden">
+                나의 정원 가꾸기
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 현재 성장 중인 식물 애니메이션 & 경험치 -->
+        <div class="hero-plant-card card-surface">
+          <div class="card-top-bar">
+            <div>
+              <span class="eyebrow">핵심 기능 · 실시간 식물 성장 시스템</span>
+              <h2 class="card-title-sm" id="homePlantTitle">해바라기 키우는 중</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <button type="button" id="btnHomePickSeed" class="btn btn-ghost btn-small" style="padding:5px 11px;font-size:0.78rem;">식물 선택</button>
+              <span class="level-badge" id="homePlantLevelBadge">Level 1 · 씨앗</span>
+            </div>
+          </div>
+
+          <div class="home-plant-stage">
+            <div class="home-stage-sky" aria-hidden="true">
+              <div class="sun-glow"></div>
+              <div class="mini-cloud cloud-a"></div>
+              <div class="mini-cloud cloud-b"></div>
+            </div>
+            <div id="homePlantSvgHost" class="plant-svg-host" aria-live="polite"></div>
+            <div id="homePlantEffects" class="plant-effects-layer" aria-hidden="true"></div>
+          </div>
+
+          <div class="xp-box">
+            <div class="xp-box-header">
+              <span id="homeStageDesc">땅속에서 새싹을 틔울 준비를 하고 있어요</span>
+              <strong id="homeXpProgressText">0 / 100 XP</strong>
+            </div>
+            <div class="xp-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="homeXpTrack">
+              <div class="xp-bar-fill" id="homeXpFill" style="width: 0%;"></div>
+            </div>
+            <p class="xp-next-hint" id="homeNextLevelHint">다음 단계(새싹)까지 10 XP 남았어요!</p>
+          </div>
+
+          <button type="button" class="btn btn-accent btn-full" data-nav="garden">
+            정원에서 물주고 미션 완료하기
+          </button>
+        </div>
+      </div>
+
+      <!-- 오늘의 친환경 미션 -->
+      <section class="section-block card-surface" aria-labelledby="home-missions-heading">
+        <div class="section-header-inline">
+          <div>
+            <span class="eyebrow">오늘의 친환경 미션</span>
+            <h2 id="home-missions-heading" class="section-title">작은 실천으로 식물에 물을 주세요</h2>
+            <p class="section-subtitle">
+              배달하지 않는 날에도 <strong>배달 대신 직접 조리하기</strong> 미션으로 식물을 성장시킬 수 있어요. (동일 미션 하루 1회 지급)
+            </p>
+          </div>
+          <div class="kst-badge" id="homeKstDateBadge">한국 시간 기준</div>
+        </div>
+        <div id="homeMissionsGrid" class="missions-quick-grid"></div>
+      </section>
+
+      <!-- 주요 기능 바로가기 -->
+      <section class="section-block" aria-labelledby="home-features-heading">
+        <div class="section-header">
+          <span class="eyebrow">주요 기능 바로가기</span>
+          <h2 id="home-features-heading" class="section-title">배달 다이어트, 이렇게 함께해요</h2>
+        </div>
+
+        <div class="feature-nav-grid">
+          <button type="button" class="feature-card card-surface" data-nav="diagnosis">
+            <span class="feature-icon-wrap bg-mint" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                <rect x="9" y="7" width="30" height="34" rx="6" fill="#FFFDF8" stroke="#24593C" stroke-width="2.8"/>
+                <path d="M16 18H32M16 25H28M16 32H24" stroke="#499F68" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="34" cy="34" r="8" fill="#F28C4B" stroke="#24593C" stroke-width="2.5"/>
+                <path d="M31 34L33.2 36.2L37.5 31.8" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3>배달 습관 진단</h3>
+            <p>7가지 질문으로 나의 배달 소비 유형을 파악하고 맞춤 미션 3가지를 추천받아요.</p>
+            <span class="feature-cta">진단 시작하기 →</span>
+          </button>
+
+          <button type="button" class="feature-card card-surface" data-nav="order">
+            <span class="feature-icon-wrap bg-peach" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                <path d="M10 14C10 10.7 12.7 8 16 8H32C35.3 8 38 10.7 38 14V36C38 38.2 36.2 40 34 40H14C11.8 40 10 38.2 10 36V14Z" fill="#FFFDF8" stroke="#24593C" stroke-width="2.8"/>
+                <path d="M17 18H31M17 24H31M17 30H25" stroke="#F28C4B" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>초록 주문서</h3>
+            <p>음식 종류·식사 인원에 맞춘 주문 가이드와 자동 생성 요청사항을 바로 복사하세요.</p>
+            <span class="feature-cta">주문서 만들기 →</span>
+          </button>
+
+          <button type="button" class="feature-card card-surface" data-nav="recycle">
+            <span class="feature-icon-wrap bg-mint" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                <path d="M19 14L24 7L29 14" stroke="#24593C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 29L9 21L17 18" stroke="#499F68" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M34 29L39 21L31 18" stroke="#F28C4B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="24" cy="25" r="14" stroke="#24593C" stroke-width="2.5" stroke-dasharray="4 4"/>
+              </svg>
+            </span>
+            <h3>분리배출 도우미</h3>
+            <p>쓰레기 종류·포장재 재질·오염 상태별 재활용 여부와 전처리 단계를 안내해요.</p>
+            <span class="feature-cta">배출법 찾기 →</span>
+          </button>
+
+          <button type="button" class="feature-card card-surface" data-nav="records">
+            <span class="feature-icon-wrap bg-beige" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                <rect x="8" y="10" width="32" height="30" rx="6" fill="#FFFDF8" stroke="#24593C" stroke-width="2.8"/>
+                <path d="M15 30V22M24 30V16M33 30V25" stroke="#499F68" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>실천 기록 &amp; 도전과제</h3>
+            <p>달력과 주간·월간 그래프로 실천 기록을 확인하고 7가지 도전과제를 달성하세요.</p>
+            <span class="feature-cta">기록 살펴보기 →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 환경문제 & SDGs 12 소개 -->
+      <section class="section-block info-split-grid" aria-labelledby="home-env-heading">
+        <div class="card-surface info-panel">
+          <div>
+            <span class="eyebrow">왜 배달 다이어트가 필요할까요?</span>
+            <h2 id="home-env-heading" class="section-title-sm">맛있는 배달 뒤에 남는 쓰레기 문제</h2>
+          </div>
+          <div class="info-svg-wrap">
+            <svg viewBox="0 0 320 190" width="300" height="178" fill="none" aria-label="일회용 용기에서 다회용기와 새싹으로 변하는 일러스트">
+              <rect x="8" y="8" width="304" height="174" rx="22" fill="#F4EFE2"/>
+              <g transform="translate(26, 30)">
+                <rect x="8" y="64" width="84" height="44" rx="10" fill="#FFE7D4" stroke="#24593C" stroke-width="3"/>
+                <rect x="14" y="42" width="72" height="24" rx="8" fill="#FFFDF8" stroke="#24593C" stroke-width="3"/>
+                <path d="M68 20L76 42H54L60 20H68Z" fill="#FFD166" stroke="#24593C" stroke-width="2.5"/>
+                <line x1="25" y1="22" x2="33" y2="42" stroke="#24593C" stroke-width="3" stroke-linecap="round"/>
+                <line x1="36" y1="20" x2="40" y2="42" stroke="#24593C" stroke-width="3" stroke-linecap="round"/>
+                <text x="50" y="130" text-anchor="middle" fill="#5A6B60" font-size="12" font-weight="700">일회용 용기·수저</text>
+              </g>
+              <path d="M140 90H178" stroke="#499F68" stroke-width="5" stroke-linecap="round"/>
+              <path d="M168 79L180 90L168 101" stroke="#499F68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g transform="translate(194, 28)">
+                <circle cx="52" cy="54" r="44" fill="#DDF0DF"/>
+                <path d="M22 66C22 83 35 95 52 95C69 95 82 83 82 66H22Z" fill="#499F68" stroke="#24593C" stroke-width="3.2"/>
+                <path d="M18 66H86" stroke="#24593C" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M52 66V38" stroke="#24593C" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M52 48C40 48 34 39 36 30C45 30 52 37 52 48Z" fill="#7ED389" stroke="#24593C" stroke-width="2.8"/>
+                <path d="M52 43C64 43 70 34 68 25C59 25 52 32 52 43Z" fill="#2E6F4B" stroke="#24593C" stroke-width="2.8"/>
+                <text x="52" y="132" text-anchor="middle" fill="#24593C" font-size="12" font-weight="700">다이어트 성공!</text>
+              </g>
+            </svg>
+          </div>
+          <ul class="problem-list">
+            <li>
+              <strong>넘쳐나는 일회용 플라스틱</strong>
+              <span>한 번의 주문에도 메인 용기, 반찬통, 소스컵, 비닐봉지, 수저까지 여러 일회용품이 발생합니다.</span>
+            </li>
+            <li>
+              <strong>오염되어 재활용이 어려운 용기</strong>
+              <span>양념과 기름기가 남은 용기는 제대로 세척되지 않으면 선별 과정에서 일반쓰레기로 버려집니다.</span>
+            </li>
+            <li>
+              <strong>최소 주문금액과 음식물 쓰레기</strong>
+              <span>1인 가구가 최소 주문금액을 맞추려 과잉 주문하면 남는 음식이 버려지기 쉽습니다.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-surface info-panel">
+          <div>
+            <span class="eyebrow">UN 지속가능발전목표</span>
+            <h2 class="section-title-sm">SDGs 12. 책임 있는 소비와 생산</h2>
+          </div>
+          <div class="sdg-content">
+            <svg viewBox="0 0 160 160" width="120" height="120" fill="none" aria-label="SDGs 목표 12 배지">
+              <rect x="8" y="8" width="144" height="144" rx="28" fill="#BF8B2E"/>
+              <rect x="16" y="16" width="128" height="128" rx="22" fill="#D59F3A" stroke="#FFFDF8" stroke-width="2.5"/>
+              <text x="28" y="48" fill="#FFFDF8" font-size="24" font-weight="800">12</text>
+              <text x="62" y="46" fill="#FFFDF8" font-size="12.5" font-weight="700">SDGs 목표 12</text>
+              <path d="M46 96C34 96 28 84 35 74C42 64 56 68 68 82C80 96 96 106 112 104C126 102 132 88 124 76C116 65 100 68 88 80" stroke="#FFFDF8" stroke-width="9" stroke-linecap="round"/>
+              <path d="M74 88C64 98 54 96 46 96" stroke="#FFFDF8" stroke-width="9" stroke-linecap="round"/>
+              <path d="M90 73L95 85L82 84" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="80" y="130" text-anchor="middle" fill="#FFFDF8" font-size="13" font-weight="700">책임 있는 소비와 생산</text>
+            </svg>
+            <div>
+              <p>
+                SDGs 12번 목표는 <strong>지속 가능한 소비 및 생산 양식 보장</strong>을 지향하며,
+                폐기물 발생을 예방·감축·재활용하고 음식물 쓰레기를 줄이는 실천을 강조합니다.
+              </p>
+              <p>
+                배달 다이어트는 필요한 만큼만 주문하고 불필요한 일회용품을 덜어내어
+                <strong>즐겁고 꾸준한 친환경 소비습관</strong>을 만들도록 돕습니다.
+              </p>
+            </div>
+          </div>
+          <div class="hero-visual-banner">
+            <svg viewBox="0 0 360 220" width="310" height="186" fill="none" aria-label="새싹이 자라는 웃는 지구와 다회용기 일러스트">
+              <ellipse cx="180" cy="196" rx="140" ry="16" fill="#CBE7CE"/>
+              <circle cx="180" cy="112" r="68" fill="#A8DFB8" stroke="#24593C" stroke-width="4"/>
+              <path d="M134 88C144 75 164 76 171 89C177 100 163 112 150 112C138 112 126 98 134 88Z" fill="#5CB874"/>
+              <path d="M194 76C210 72 230 82 232 99C233 113 218 119 206 114C192 108 184 80 194 76Z" fill="#5CB874"/>
+              <path d="M154 136C169 130 193 132 200 146C206 158 189 170 171 168C156 165 144 141 154 136Z" fill="#5CB874"/>
+              <circle cx="158" cy="110" r="4.8" fill="#24593C"/>
+              <circle cx="202" cy="110" r="4.8" fill="#24593C"/>
+              <path d="M170 123C175 129 185 129 190 123" stroke="#24593C" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M180 44V18" stroke="#24593C" stroke-width="4" stroke-linecap="round"/>
+              <path d="M180 28C166 28 158 19 160 8C171 8 180 16 180 28Z" fill="#7ED389" stroke="#24593C" stroke-width="3"/>
+              <path d="M180 23C194 23 202 14 200 3C189 3 180 11 180 23Z" fill="#499F68" stroke="#24593C" stroke-width="3"/>
+              <g transform="translate(52, 134)">
+                <path d="M6 18C6 34 18 44 34 44C50 44 62 34 62 18H6Z" fill="#F28C4B" stroke="#24593C" stroke-width="3"/>
+                <path d="M2 18H66" stroke="#24593C" stroke-width="3.2" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(254, 132)">
+                <path d="M10 26H46L41 48H15L10 26Z" fill="#E8A87C" stroke="#24593C" stroke-width="3"/>
+                <rect x="7" y="20" width="42" height="7" rx="3.5" fill="#F28C4B" stroke="#24593C" stroke-width="2.8"/>
+                <path d="M28 20V8" stroke="#24593C" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="28" cy="6" r="5" fill="#FFD166" stroke="#24593C" stroke-width="2.5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. 배달 습관 진단 ==================== -->
+    <section id="page-diagnosis" class="page-section" aria-labelledby="diagnosis-title">
+      <div class="page-header card-surface">
+        <div>
+          <span class="eyebrow">맞춤형 소비습관 체크</span>
+          <h1 id="diagnosis-title" class="page-title">배달 습관 진단</h1>
+          <p class="page-desc">
+            7가지 질문에 답하고 나의 배달 소비 유형, 개선이 필요한 습관, 맞춤형 친환경 미션 3가지를 확인하세요.
+          </p>
+        </div>
+        <div class="notice-pill">
+          ※ 진단 점수는 생활습관 점검을 위해 자체적으로 설정한 기준입니다.
+        </div>
+      </div>
+
+      <div id="diagnosisSurveyCard" class="card-surface survey-card">
+        <div class="survey-progress-wrap">
+          <div class="survey-progress-meta">
+            <span id="surveyStepText">질문 1 / 7</span>
+            <span id="surveyProgressPct">14%</span>
+          </div>
+          <div class="survey-progress-track">
+            <div id="surveyProgressBar" class="survey-progress-fill" style="width: 14%;"></div>
+          </div>
+        </div>
+
+        <div id="surveyStepDots" class="survey-step-dots" aria-label="질문 이동"></div>
+        <div id="diagnosisValidationAlert" class="validation-alert hidden" role="alert"></div>
+        <div id="surveyQuestionHost" class="survey-question-host"></div>
+
+        <div class="survey-nav-actions">
+          <button type="button" id="btnSurveyPrev" class="btn btn-ghost">이전 질문</button>
+          <button type="button" id="btnSurveyNext" class="btn btn-primary">다음 질문</button>
+        </div>
+      </div>
+
+      <div id="diagnosisResultCard" class="diagnosis-result hidden">
+        <div class="card-surface result-hero-card">
+          <div class="result-type-badge" id="diagTypeVisual"></div>
+          <div class="result-hero-info">
+            <span class="eyebrow">나의 배달 소비 유형</span>
+            <h2 id="diagTypeTitle" class="result-type-title"></h2>
+            <p id="diagTypeSummary" class="result-type-summary"></p>
+            <div class="diag-score-row">
+              <div class="diag-score-pill">
+                배달 소비습관 점수 <strong id="diagScoreValue">0점</strong> / 100점
+              </div>
+              <span class="diag-disclaimer">※ 생활습관 점검을 위해 자체적으로 설정한 기준입니다.</span>
+            </div>
+          </div>
+          <div>
+            <button type="button" id="btnRetakeDiagnosis" class="btn btn-secondary">다시 진단하기</button>
+          </div>
+        </div>
+
+        <div class="result-details-grid">
+          <div class="card-surface result-box">
+            <h3>개선이 필요한 소비습관</h3>
+            <ul id="diagWeakList" class="bullet-card-list"></ul>
+          </div>
+          <div class="card-surface result-box">
+            <h3>구체적인 친환경 소비 실천 방법</h3>
+            <ul id="diagTipsList" class="bullet-card-list"></ul>
+          </div>
+        </div>
+
+        <div class="card-surface result-missions-box">
+          <div class="section-header-inline">
+            <div>
+              <span class="eyebrow">나를 위한 맞춤 처방</span>
+              <h3>개인 맞춤형 친환경 미션 3개</h3>
+              <p class="section-subtitle">진단 결과를 바탕으로 가장 도움이 되는 미션 3가지를 골랐어요.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-nav="garden">정원에서 실천하기 →</button>
+          </div>
+          <div id="diagMissionsList" class="diag-missions-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 초록 주문서 ==================== -->
+    <section id="page-order" class="page-section" aria-labelledby="order-title">
+      <div class="page-header card-surface">
+        <div>
+          <span class="eyebrow">맞춤형 친환경 배달 주문 가이드</span>
+          <h1 id="order-title" class="page-title">초록 주문서</h1>
+          <p class="page-desc">
+            주문하려는 음식 종류, 일회용품·반찬 필요 여부, 식사 인원을 선택하면
+            맞춤형 주문 방법, 과잉 주문 예방법, 배달 앱 요청사항을 생성해 드려요.
+          </p>
+        </div>
+      </div>
+
+      <div class="order-layout">
+        <div class="order-controls">
+          <div class="card-surface order-step-card">
+            <h2 class="step-heading"><span class="step-num">1</span> 주문하려는 음식 종류 선택</h2>
+            <div id="foodCategoryGrid" class="food-grid"></div>
+          </div>
+
+          <div class="card-surface order-step-card">
+            <h2 class="step-heading"><span class="step-num">2</span> 일회용품 · 기본 반찬 · 식사 인원 선택</h2>
+
+            <div class="choice-group">
+              <span class="choice-group-label">일회용 수저 필요 여부</span>
+              <div class="choice-pills" id="cutleryChoiceGroup">
+                <button type="button" class="choice-pill-btn" data-order-field="cutlery" data-val="exclude">받지 않음 (제외)</button>
+                <button type="button" class="choice-pill-btn" data-order-field="cutlery" data-val="need">필요함</button>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <span class="choice-group-label">빨대 및 포크 필요 여부</span>
+              <div class="choice-pills" id="strawForkChoiceGroup">
+                <button type="button" class="choice-pill-btn" data-order-field="strawFork" data-val="exclude_both">빨대·포크 모두 제외</button>
+                <button type="button" class="choice-pill-btn" data-order-field="strawFork" data-val="exclude_straw">빨대만 제외</button>
+                <button type="button" class="choice-pill-btn" data-order-field="strawFork" data-val="exclude_fork">포크만 제외</button>
+                <button type="button" class="choice-pill-btn" data-order-field="strawFork" data-val="need">모두 필요함</button>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <span class="choice-group-label">기본 반찬 및 소스 필요 여부</span>
+              <div class="choice-pills" id="sideSauceChoiceGroup">
+                <button type="button" class="choice-pill-btn" data-order-field="sideSauce" data-val="exclude_both">불필요한 소스·반찬 모두 제외</button>
+                <button type="button" class="choice-pill-btn" data-order-field="sideSauce" data-val="exclude_sauce">불필요한 소스만 제외</button>
+                <button type="button" class="choice-pill-btn" data-order-field="sideSauce" data-val="exclude_side">기본 반찬만 제외</button>
+                <button type="button" class="choice-pill-btn" data-order-field="sideSauce" data-val="need">기본 구성 필요함</button>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <div class="slider-wrap">
+                <div class="slider-head">
+                  <label for="partySizeRange">식사 인원 선택</label>
+                  <span class="party-badge" id="partySizeLabel">1명 (1인 가구)</span>
+                </div>
+                <input id="partySizeRange" class="eco-range" type="range" min="1" max="6" step="1" value="1">
+                <div class="slider-ticks" aria-hidden="true">
+                  <span>1명</span><span>2명</span><span>3명</span><span>4명</span><span>5명</span><span>6명+</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <label class="choice-pill-btn" id="minimalWrapToggle" style="display:inline-flex;align-items:center;gap:8px;">
+                <input type="checkbox" id="chkMinimalWrap" checked style="accent-color:#24593c;">
+                <span>불필요한 포장재(이중 비닐·과대 포장) 최소화 요청 포함</span>
+              </label>
+            </div>
+
+            <div id="orderValidationAlert" class="validation-alert hidden" role="alert"></div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="btnGenerateOrder" class="btn btn-primary" style="flex:1;">초록 주문서 결과 생성하기</button>
+              <button type="button" id="btnResetOrder" class="btn btn-ghost">선택 초기화</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="order-preview-col">
+          <div class="card-surface order-preview-card">
+            <span class="eyebrow">맞춤형 가이드 &amp; 주문 요청사항</span>
+            <h2 class="section-title-sm">초록 주문서 결과</h2>
+
+            <div id="orderResultPlaceholder" class="order-result-placeholder">
+              왼쪽에서 <strong>음식 종류, 일회용 수저, 빨대·포크, 기본 반찬·소스 여부</strong>를 모두 선택한 뒤
+              <strong>초록 주문서 결과 생성하기</strong> 버튼을 눌러 주세요.
+            </div>
+
+            <div id="orderResultContent" class="hidden">
+              <div id="orderFoodGuideBlocks"></div>
+
+              <div class="order-memo-box">
+                <strong style="display:block;font-size:0.84rem;color:var(--green-deep);margin-bottom:6px;">배달 앱 요청사항 자동 생성</strong>
+                <textarea id="generatedOrderText" class="order-textarea" rows="5" readonly aria-label="생성된 배달 앱 주문 요청사항"></textarea>
+              </div>
+
+              <button type="button" id="btnCopyOrder" class="btn btn-primary btn-full">요청사항 복사하기</button>
+
+              <div style="margin-top:14px;text-align:center;">
+                <p style="margin:0 0 8px;font-size:0.83rem;color:var(--text-secondary);">실제로 일회용품이나 반찬을 줄여 주문하셨나요?</p>
+                <button type="button" class="btn btn-accent btn-small" data-nav="garden">나의 정원에서 경험치 받기 →</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 분리배출 도우미 ==================== -->
+    <section id="page-recycle" class="page-section" aria-labelledby="recycle-title">
+      <div class="page-header card-surface">
+        <div>
+          <span class="eyebrow">재질·오염도 맞춤 배출 가이드</span>
+          <h1 id="recycle-title" class="page-title">분리배출 도우미</h1>
+          <p class="page-desc">
+            배달 쓰레기의 종류, 포장재의 재질, 음식물·기름 오염 상태를 선택하면
+            재활용 가능 여부와 배출 전 필요한 처리 과정, 주의사항을 안내해 드립니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="recycle-selector-card card-surface">
+        <div>
+          <h2 class="step-heading"><span class="step-num">1</span> 배달 쓰레기의 종류를 선택하세요</h2>
+          <div id="wasteTypeGrid" class="waste-grid"></div>
+        </div>
+
+        <div>
+          <h2 class="step-heading"><span class="step-num">2</span> 포장재의 재질을 선택하세요</h2>
+          <div id="materialTypeGrid" class="material-grid"></div>
+        </div>
+
+        <div>
+          <h2 class="step-heading"><span class="step-num">3</span> 음식물 및 기름에 의한 오염 상태를 선택하세요</h2>
+          <div id="pollutionGrid" class="pollution-grid"></div>
+        </div>
+
+        <div id="recycleValidationAlert" class="validation-alert hidden" role="alert"></div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="btnCheckRecycle" class="btn btn-primary">분리배출 방법 확인하기</button>
+          <button type="button" id="btnResetRecycle" class="btn btn-ghost">선택 초기화</button>
+        </div>
+      </div>
+
+      <div id="recycleGuidePlaceholder" class="card-surface" style="padding:24px;text-align:center;color:var(--text-secondary);margin-bottom:18px;">
+        위에서 <strong>쓰레기 종류, 포장재 재질, 오염 상태</strong>를 모두 선택한 후 <strong>분리배출 방법 확인하기</strong>를 눌러 주세요.
+      </div>
+
+      <div id="recycleGuideResult" class="card-surface recycle-result-card hidden"></div>
+
+      <div class="card-surface recycle-source-box">
+        <div aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+            <circle cx="18" cy="18" r="15" fill="#DDF0DF" stroke="#24593C" stroke-width="2.2"/>
+            <path d="M18 16V25M18 11.5V12" stroke="#24593C" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <strong>공식 분리배출 지침 출처 및 지역별 차이 안내</strong>
+          <p>
+            본 가이드는 <strong>환경부 · 한국환경공단 「재활용품 분리배출 가이드라인(내 손안의 분리배출)」</strong>을 참고하여 작성되었습니다.
+            거주하시는 지자체 및 공동주택 수거 업체에 따라 세부 배출 기준에 차이가 있을 수 있으므로 지역 안내도 함께 확인해 주세요.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 나의 정원 (핵심) ==================== -->
+    <section id="page-garden" class="page-section" aria-labelledby="garden-title">
+      <div class="page-header card-surface">
+        <div>
+          <span class="eyebrow">핵심 기능 · 식물 성장 &amp; 정원 수집</span>
+          <h1 id="garden-title" class="page-title">나의 정원</h1>
+          <p class="page-desc">
+            친환경 미션을 실천할 때마다 식물이 자라고, 100 XP를 달성해 개화한 식물은 나만의 정원에 심어집니다.
+          </p>
+        </div>
+        <div class="garden-header-badges">
+          <span class="eco-pill eco-pill-green" id="gardenCountBadge">수집한 식물 0그루</span>
+          <span class="eco-pill eco-pill-green" id="gardenTotalPracticeBadge">누적 실천 0회</span>
+          <span class="eco-pill eco-pill-orange" id="gardenKstBadge">한국 시간 00:00 초기화</span>
+        </div>
+      </div>
+
+      <!-- 햇빛, 구름, 잔디, 울타리, 나비가 있는 나만의 정원 -->
+      <section class="card-surface garden-panorama-card" aria-labelledby="garden-scene-heading">
+        <div class="section-header-inline">
+          <div>
+            <h2 id="garden-scene-heading" class="section-title-sm">나만의 힐링 정원</h2>
+            <p class="section-subtitle" id="gardenSceneSubtitle">
+              첫 번째 식물을 100 XP까지 키워 정원에 심어보세요! 식물이 모일수록 정원이 풍성해져요.
+            </p>
+          </div>
+          <button type="button" id="btnOpenSeedModal" class="btn btn-secondary btn-small">
+            씨앗 선택 &amp; 도감 열기
+          </button>
+        </div>
+
+        <div class="garden-world" id="gardenWorld">
+          <div class="garden-sky" aria-hidden="true">
+            <div class="garden-sun"><div class="garden-sun-rays"></div></div>
+            <div class="garden-cloud g-cloud-1"></div>
+            <div class="garden-cloud g-cloud-2"></div>
+            <div class="garden-cloud g-cloud-3"></div>
+            <div class="garden-butterfly butterfly-1">
+              <svg viewBox="0 0 36 28" width="32" height="24" fill="none">
+                <path d="M18 14C13 4 3 4 4 12C5 18 13 18 18 14Z" fill="#FFD166" stroke="#24593C" stroke-width="1.6"/>
+                <path d="M18 14C23 4 33 4 32 12C31 18 23 18 18 14Z" fill="#F28C4B" stroke="#24593C" stroke-width="1.6"/>
+                <path d="M18 14C14 17 9 23 12 25C15 27 17 20 18 14Z" fill="#FFE7D4" stroke="#24593C" stroke-width="1.4"/>
+                <path d="M18 14C22 17 27 23 24 25C21 27 19 20 18 14Z" fill="#FFE7D4" stroke="#24593C" stroke-width="1.4"/>
+                <line x1="18" y1="9" x2="18" y2="21" stroke="#24593C" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="garden-butterfly butterfly-2">
+              <svg viewBox="0 0 36 28" width="26" height="20" fill="none">
+                <path d="M18 14C13 4 3 4 4 12C5 18 13 18 18 14Z" fill="#A8DFB8" stroke="#24593C" stroke-width="1.6"/>
+                <path d="M18 14C23 4 33 4 32 12C31 18 23 18 18 14Z" fill="#6BCB77" stroke="#24593C" stroke-width="1.6"/>
+                <line x1="18" y1="9" x2="18" y2="21" stroke="#24593C" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="garden-hills" aria-hidden="true">
+            <div class="hill-back"></div>
+            <div class="hill-front"></div>
+            <div class="garden-fence"></div>
+          </div>
+          <div id="gardenPlantedRow" class="garden-planted-row" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 현재 식물 성장 스튜디오 + 오늘의 친환경 미션 -->
+      <div class="garden-main-grid">
+        <div class="card-surface plant-studio-card">
+          <div class="studio-header">
+            <div>
+              <span class="eyebrow">현재 성장 중인 식물</span>
+              <h2 id="studioPlantName" class="studio-plant-name">해바라기</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+              <button type="button" id="btnStudioPickSeed" class="btn btn-ghost btn-small">식물 바꾸기</button>
+              <span id="studioLevelBadge" class="level-badge">Level 1 · 씨앗</span>
+            </div>
+          </div>
+
+          <div id="awaitingSeedBanner" class="awaiting-seed-banner hidden">
+            <div>
+              <strong>새 식물을 심을 차례예요!</strong>
+              <p id="awaitingSeedText">초과 경험치가 다음 식물에 이월됩니다.</p>
+            </div>
+            <button type="button" id="btnPickNextSeedNow" class="btn btn-accent btn-small">새 씨앗 고르기</button>
+          </div>
+
+          <div class="plant-growth-stage" id="plantGrowthStage">
+            <div class="stage-ambient-glow" aria-hidden="true"></div>
+            <div id="gardenPlantSvgHost" class="garden-plant-svg-host" aria-live="polite"></div>
+            <div id="gardenEffectsLayer" class="garden-effects-layer" aria-hidden="true"></div>
+            <div id="levelUpOverlay" class="level-up-overlay hidden" aria-live="assertive">
+              <div class="level-up-pill" id="levelUpMessage">Level Up!</div>
+            </div>
+          </div>
+
+          <div class="stage-steps-bar" id="stageStepsBar" aria-label="식물 성장 단계">
+            <div class="stage-step" data-lv="1"><span>Lv.1</span><small>씨앗 0</small></div>
+            <div class="stage-step" data-lv="2"><span>Lv.2</span><small>새싹 10</small></div>
+            <div class="stage-step" data-lv="3"><span>Lv.3</span><small>어린 식물 30</small></div>
+            <div class="stage-step" data-lv="4"><span>Lv.4</span><small>성숙 60</small></div>
+            <div class="stage-step" data-lv="5"><span>Lv.5</span><small>개화 100</small></div>
+          </div>
+
+          <div>
+            <div class="xp-box-header">
+              <span id="studioStageMeaning">씨앗을 심고 첫 미션을 기다리고 있어요</span>
+              <strong id="studioXpText">0 / 100 XP</strong>
+            </div>
+            <div class="xp-bar-track xp-bar-lg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="studioXpTrack">
+              <div class="xp-bar-fill" id="studioXpFill" style="width: 0%;"></div>
+            </div>
+            <div class="studio-xp-meta">
+              <span id="studioNextHint">다음 단계까지 10 XP</span>
+              <span id="studioTotalXpText">총 누적 경험치: 0 XP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-surface garden-missions-card">
+          <div class="missions-card-head">
+            <div>
+              <span class="eyebrow">오늘의 친환경 미션</span>
+              <h2 class="section-title-sm">미션을 완료해 식물을 키워요</h2>
+            </div>
+            <span class="today-count-pill" id="gardenTodayCount">0 / 6 완료</span>
+          </div>
+
+          <p class="missions-policy-note">
+            동일한 미션은 <strong>한국 시간 기준 하루 1회</strong>만 경험치가 지급됩니다.
+            배달하지 않는 날에도 <strong>배달 대신 직접 조리하기</strong> 등으로 꾸준히 정원을 가꿀 수 있어요!
+          </p>
+
+          <div id="gardenMissionsList" class="garden-missions-list"></div>
+        </div>
+      </div>
+
+      <!-- 성장 완료 식물 수집 목록 & 8종 도감 -->
+      <section class="card-surface species-gallery-card" aria-labelledby="species-gallery-heading" style="margin-bottom:22px;">
+        <div class="section-header-inline">
+          <div>
+            <span class="eyebrow">식물 수집 도감 (8종)</span>
+            <h2 id="species-gallery-heading" class="section-title-sm">각기 다른 모습으로 자라는 8가지 반려 식물</h2>
+            <p class="section-subtitle">해바라기, 튤립, 데이지, 벚꽃나무, 클로버, 몬스테라, 라벤더, 선인장을 모두 수집해 보세요.</p>
+          </div>
+        </div>
+        <div id="speciesCollectionGrid" class="species-grid"></div>
+      </section>
+
+      <!-- 나의 정원 내 도전과제 & 보상 -->
+      <section class="card-surface achievements-card" aria-labelledby="garden-ach-heading">
+        <div class="section-header-inline">
+          <div>
+            <span class="eyebrow">도전과제 &amp; 보상</span>
+            <h2 id="garden-ach-heading" class="section-title-sm">정원사 도전과제 달성 현황</h2>
+            <p class="section-subtitle" id="gardenAchSummary">0 / 7 달성 완료</p>
+          </div>
+        </div>
+        <div id="gardenAchievementsGrid" class="achievements-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== 6. 실천 기록 및 통계 ==================== -->
+    <section id="page-records" class="page-section" aria-labelledby="records-title">
+      <div class="page-header card-surface">
+        <div>
+          <span class="eyebrow">나의 친환경 대시보드</span>
+          <h1 id="records-title" class="page-title">실천 기록 및 통계</h1>
+          <p class="page-desc">
+            근거 없는 임의 탄소 감축량 대신, 실제로 기록한 친환경 실천 횟수와 경험치·정원 성장 기록을 보여드립니다.
+          </p>
+        </div>
+        <div>
+          <button type="button" id="btnResetAllData" class="btn btn-ghost btn-small">전체 데이터 초기화</button>
+        </div>
+      </div>
+
+      <div id="statsDashboardGrid" class="stats-dashboard-grid"></div>
+
+      <div class="records-analytics-grid">
+        <div class="card-surface chart-card">
+          <div class="chart-card-head">
+            <div>
+              <span class="eyebrow">실천 추이 그래프</span>
+              <h2 class="section-title-sm">기간별 친환경 실천 횟수</h2>
+            </div>
+            <div class="segmented-tabs" role="tablist" aria-label="그래프 기간 선택">
+              <button type="button" class="seg-btn active" data-chart-mode="weekly" role="tab" aria-selected="true">주간 (7일)</button>
+              <button type="button" class="seg-btn" data-chart-mode="monthly" role="tab" aria-selected="false">월간 (이번 달)</button>
+            </div>
+          </div>
+          <div id="practiceChartHost" class="chart-svg-host"></div>
+          <p id="chartHoverDetail" class="chart-hover-detail">막대에 마우스를 올리거나 터치하면 날짜별 실천 횟수와 경험치가 표시됩니다.</p>
+        </div>
+
+        <div class="card-surface calendar-card">
+          <div class="calendar-head">
+            <div>
+              <span class="eyebrow">날짜별 실천 달력</span>
+              <h2 class="section-title-sm" id="calendarMonthTitle">2026년 11월</h2>
+            </div>
+            <div class="calendar-nav">
+              <button type="button" id="btnCalPrev" class="icon-circle-btn" aria-label="이전 달">‹</button>
+              <button type="button" id="btnCalToday" class="btn btn-small btn-ghost">오늘</button>
+              <button type="button" id="btnCalNext" class="icon-circle-btn" aria-label="다음 달">›</button>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div id="calendarDaysGrid" class="calendar-days-grid"></div>
+          <div class="calendar-legend">
+            <span>적음</span>
+            <i class="leg-dot lv-0"></i>
+            <i class="leg-dot lv-1"></i>
+            <i class="leg-dot lv-2"></i>
+            <i class="leg-dot lv-3"></i>
+            <span>많음</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="card-surface day-editor-card" aria-labelledby="day-editor-heading">
+        <div>
+          <span class="eyebrow">실천 기록 수정 · 취소 · 추가</span>
+          <h2 id="day-editor-heading" class="section-title-sm">선택한 날짜 실천 기록 (<span id="selectedDateLabel"></span>)</h2>
+          <p class="section-subtitle">
+            기록을 수정하거나 취소하면 경험치, 식물 성장 단계, 정원 수집 상태, 통계와 도전과제가 자동으로 재계산됩니다.
+          </p>
+        </div>
+
+        <div class="day-editor-grid">
+          <div class="day-log-list-wrap">
+            <h3>기록된 실천 내역</h3>
+            <div id="selectedDateLogs" class="selected-date-logs"></div>
+          </div>
+
+          <div class="day-log-add-wrap">
+            <h3>선택한 날짜에 실천 추가하기</h3>
+            <p class="add-helper">동일한 미션은 하루에 한 번만 등록할 수 있습니다.</p>
+            <div class="add-mission-controls">
+              <select id="addRecordMissionSelect" class="eco-select" aria-label="추가할 미션 선택"></select>
+              <button type="button" id="btnAddRecordForDate" class="btn btn-primary">기록 추가</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-surface achievements-card" aria-labelledby="achievements-heading">
+        <div class="section-header-inline">
+          <div>
+            <span class="eyebrow">도전과제 및 보상</span>
+            <h2 id="achievements-heading" class="section-title-sm">달성한 도전과제</h2>
+            <p class="section-subtitle" id="achievementsSummaryText">0 / 7 달성 완료</p>
+          </div>
+        </div>
+        <div id="achievementsGrid" class="achievements-grid"></div>
+      </section>
+
+      <p class="privacy-footnote">
+        배달 다이어트는 개인정보를 수집하지 않으며, 모든 데이터는 사용자의 브라우저(localStorage)에만 저장됩니다.
+      </p>
+    </section>
+  </main>
+
+  <!-- 모바일 하단 네비 -->
+  <nav class="mobile-bottom-nav" aria-label="모바일 하단 메뉴">
+    <button type="button" class="m-nav-btn active" data-nav="home">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span>홈</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-nav="diagnosis">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>진단</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-nav="order">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+      <span>주문서</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-nav="recycle">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-2.7l-1.95-3.4"/><path d="M14 5.5l-1.57-2.62a1.8 1.8 0 0 0-3.1 0L7.5 6"/><path d="M16 11l2.8 4.8"/></svg>
+      <span>분리배출</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-nav="garden">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9"/><path d="M12 13C7 13 4 9 5 5c4 0 7 3 7 8z"/><path d="M12 11c5 0 8-4 7-8-4 0-7 3-7 8z"/></svg>
+      <span>정원</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-nav="records">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+      <span>기록</span>
+    </button>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>배달 다이어트 (Delivery Diet)</strong> · 맛있는 한 끼, 가벼워지는 지구.</div>
+      <div>SDGs 12 책임 있는 소비와 생산 · 단일 HTML 독립 실행 지원 (localStorage 저장)</div>
+    </div>
+  </footer>
+
+  <!-- 씨앗 선택 & 수확 축하 모달 -->
+  <div id="seedModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="seedModalTitle">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close-btn" id="btnCloseSeedModal" aria-label="모달 닫기">×</button>
+      <div class="modal-header-block">
+        <span class="eco-pill eco-pill-orange" id="seedModalBadge">식물 도감</span>
+        <h2 id="seedModalTitle">다음으로 키울 씨앗을 골라주세요!</h2>
+        <p id="seedModalDesc">종류마다 잎 모양과 꽃, 성장하는 모습이 달라요.</p>
+      </div>
+      <div id="seedModalHarvestPreview" class="harvest-preview hidden"></div>
+      <div id="seedSelectionGrid" class="seed-selection-grid"></div>
+    </div>
+  </div>
+
+  <!-- 정원 식물 상세 보기 모달 -->
+  <div id="plantDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="plantDetailTitle">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close-btn" id="btnClosePlantDetail" aria-label="모달 닫기">×</button>
+      <div id="plantDetailBody" class="plant-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- 확인 모달 -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card modal-sm">
+      <h2 id="confirmModalTitle" class="confirm-title">확인</h2>
+      <p id="confirmModalDesc" class="confirm-desc"></p>
+      <div class="confirm-actions">
+        <button type="button" id="btnConfirmCancel" class="btn btn-ghost">취소</button>
+        <button type="button" id="btnConfirmOk" class="btn btn-danger">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 도전과제 달성 알림 -->
+  <div id="achievementBanner" class="achievement-banner hidden" role="status" aria-live="polite">
+    <div id="achievementBannerIcon" class="ach-banner-icon"></div>
+    <div class="ach-banner-text">
+      <small>도전과제 달성!</small>
+      <strong id="achievementBannerTitle"></strong>
+      <span id="achievementBannerDesc"></span>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
